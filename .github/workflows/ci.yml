@@ -2,33 +2,61 @@ name: CI
 
 on:
   push:
-    branches:
-      - master
+    branches: [master]
   pull_request:
-    branches:
-      - "**"
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{github.workflow}}-${{github.ref}}
+  cancel-in-progress: true
 
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
+    name: Test parser
+    runs-on: ${{matrix.os}}
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
-        os: [macos-latest, ubuntu-latest]
+        os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v2
-        with:
-          node-version: 20
-      - run: npm install
-      - run: npm test
+      - name: Set up repository
+        uses: actions/checkout@v7
 
-  test_windows:
-    runs-on: windows-2019
-    steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v2
+      - name: Set up tree-sitter
+        uses: tree-sitter/setup-action/cli@v2
+
+      - name: Run tests
+        uses: tree-sitter/parser-test-action@v3
+
+      - name: Set up examples (~sircmpwn/hare)
+        shell: bash
+        run: |-
+          git init examples/hare
+          git -C examples/hare fetch --depth=1 https://git.sr.ht/~sircmpwn/hare 5af9e06de4d00f9a619670ee2f4e6a62bb434066
+          git -C examples/hare checkout FETCH_HEAD
+
+      - name: Parse examples
+        uses: tree-sitter/parse-action@v5
         with:
-          node-version: 20
-      - run: npm install
-      - run: npm run-script test-windows
+          files: |-
+            examples/**/*.ha
+
+  query:
+    name: Validate queries
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up repository
+        uses: actions/checkout@v7
+
+      - name: Set up tree-sitter
+        uses: tree-sitter/setup-action/cli@v2
+
+      - name: Build parser
+        run: tree-sitter build
+
+      - name: Set up ts_query_ls
+        run: curl -fL https://github.com/ribru17/ts_query_ls/releases/latest/download/ts_query_ls-x86_64-unknown-linux-gnu.tar.gz | tar -xz
+
+      - name: Check queries
+        run: ./ts_query_ls check -f queries/
