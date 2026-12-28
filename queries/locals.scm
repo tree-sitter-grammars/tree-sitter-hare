@@ -1,5 +1,4 @@
 ; Scopes
-
 [
   (module)
   (function_declaration)
@@ -10,38 +9,57 @@
 ] @scope
 
 ; References
-
 [
   (identifier)
   (scoped_type_identifier)
 ] @reference
 
 ; Definitions
-
 (global_binding
-  (identifier) @definition.constant . ":" (_))
+  (identifier) @definition.constant
+  .
+  ":"
+  (_))
 
 (const_declaration
-  "const" (identifier) @definition.constant . "=")
+  "const"
+  (identifier) @definition.constant
+  .
+  "=")
 
 (field
-  . (identifier) @definition.field)
+  .
+  (identifier) @definition.field)
 
 (field_assignment
-  . (identifier) @definition.field)
+  .
+  (identifier) @definition.field)
 
 (function_declaration
-  "fn" . (identifier) @definition.function)
+  "fn"
+  .
+  (identifier) @definition.function)
 
 (parameter
-  (_) @definition.parameter . ":")
+  (_) @definition.parameter
+  .
+  ":")
 
 (type_declaration
-  "type" (identifier) @definition.type . "=")
+  "type"
+  (identifier) @definition.type
+  .
+  "=")
 
 (type_declaration
-  "type" (identifier) @definition.enum . "=" (enum_type))
+  "type"
+  (identifier) @definition.enum
+  .
+  "="
+  (enum_type))
 
 (let_declaration
-  "let" . (identifier) @definition.variable ","?)
-
+  "let"
+  .
+  (identifier) @definition.variable
+  ","?)

@@ -3,19 +3,19 @@
   (struct_type)
   (tuple_type)
   (union_type)
-
   (block)
   (for_statement)
   (call_expression)
   (case)
-
   (array_literal)
   (struct_literal)
   (tuple_literal)
 ] @indent
 
 (if_statement
-   ("(" condition: (_) ")") @indent)
+  ("("
+    condition: (_)
+    ")") @indent)
 
 [
   "}"
@@ -23,11 +23,20 @@
   ")"
 ] @indent_end
 
-[ "{" "}" ] @branch
+[
+  "{"
+  "}"
+] @branch
 
-[ "[" "]" ] @branch
+[
+  "["
+  "]"
+] @branch
 
-[ "(" ")" ] @branch
+[
+  "("
+  ")"
+] @branch
 
 [
   (ERROR)
