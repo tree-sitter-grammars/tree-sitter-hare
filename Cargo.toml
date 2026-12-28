@@ -1,24 +1,29 @@
 [package]
-name = "tree-sitter-hare"
-description = "Hare grammar for tree-sitter"
-version = "1.0.0"
-authors = ["Amaan Qureshi <amaanq12@gmail.com>"]
-license = "MIT"
-readme = "bindings/rust/README.md"
-keywords = ["incremental", "parsing", "hare"]
-categories = ["parsing", "text-editors"]
-repository = "https://github.com/amaanq/tree-sitter-hare"
-edition = "2021"
+authors = [
+  "Amaan Qureshi <amaanq12@gmail.com>",
+]
 autoexamples = false
+categories = [ "parser-implementations", "parsing", "text-editors" ]
+description = "Hare grammar for tree-sitter"
+edition = "2024"
+keywords = [ "incremental", "parsing", "tree-sitter", "hare" ]
+license = "MIT"
+name = "tree-sitter-hare"
+readme = "README.md"
+repository = "https://github.com/tree-sitter-grammars/tree-sitter-hare"
+version = "1.0.0"
 
 build = "bindings/rust/build.rs"
-include = ["bindings/rust/*", "grammar.js", "queries/*", "src/*"]
+include = [ "bindings/rust/*", "grammar.js", "queries/*", "src/*", "tree-sitter.json", "/LICENSE" ]
 
 [lib]
 path = "bindings/rust/lib.rs"
 
 [dependencies]
-tree-sitter = "~0.20.10"
+tree-sitter-language = "0.1"
 
 [build-dependencies]
-cc = "1.0"
+cc = "1.2"
+
+[dev-dependencies]
+tree-sitter = "0.27.3"

@@ -8,9 +8,6 @@
  */
 
 // deno-lint-ignore-file ban-ts-comment
-/* eslint-disable arrow-parens */
-/* eslint-disable camelcase */
-/* eslint-disable-next-line spaced-comment */
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
@@ -56,7 +53,7 @@ const builtin_types = [
   'void',
 ];
 
-module.exports = grammar({
+export default grammar({
   name: 'hare',
 
   conflicts: $ => [
@@ -691,7 +688,7 @@ module.exports = grammar({
   },
 });
 
-module.exports.PREC = PREC;
+export {PREC};
 
 /**
  * Creates a rule to match optionally match one or more of the rules
